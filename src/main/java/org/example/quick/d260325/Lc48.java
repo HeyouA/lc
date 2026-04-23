@@ -32,8 +32,9 @@ n == matrix.length == matrix[i].length
 public class Lc48 {
 
     public void rotate(int[][] matrix) {
+        int m = matrix.length, n = matrix[0].length;
         //Step1: 对角线翻转
-        for (int i = 0; i < matrix.length; i++) {
+        for (int i = 0; i < m; i++) {
             for (int j = 0; j < i; j++) {
                 int tmp = matrix[i][j];
                 matrix[i][j] = matrix[j][i];
@@ -41,14 +42,19 @@ public class Lc48 {
             }
         }
         //Step2: 每行反转
-        for (int i = 0; i < matrix.length; i++) {
-            int left = 0, right = matrix.length - 1;
-            while (left < right) {
-                int tmp = matrix[i][left];
-                matrix[i][left] = matrix[i][right];
-                matrix[i][right] = tmp;
-                left++;
-                right--;
+        for (int i = 0; i < m; i++) {
+//            int left = 0, right = matrix.length - 1;
+//            while (left < right) {
+//                int tmp = matrix[i][left];
+//                matrix[i][left] = matrix[i][right];
+//                matrix[i][right] = tmp;
+//                left++;
+//                right--;
+//            }
+            for (int j = 0; j < n / 2; j++) {
+                int tmp = matrix[i][j];
+                matrix[i][j] = matrix[i][n - j - 1];
+                matrix[i][n - j - 1] = tmp;
             }
         }
     }
@@ -56,7 +62,7 @@ public class Lc48 {
     public static void main(String[] args) {
         Lc48 tmp = new Lc48();
         int[][] matrix = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
-        int[][] matrix2 = {{5, 1, 9, 11},{2, 4, 8, 10},{13, 3, 6, 7},{15, 14, 12, 16}};
+        int[][] matrix2 = {{5, 1, 9, 11}, {2, 4, 8, 10}, {13, 3, 6, 7}, {15, 14, 12, 16}};
         tmp.rotate(matrix);
         tmp.rotate(matrix2);
         System.out.println("args = " + Arrays.deepToString(matrix));
